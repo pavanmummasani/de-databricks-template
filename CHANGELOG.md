@@ -8,6 +8,21 @@ Generated projects receive these changes with `uvx copier update`.
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-01
+
+### Added
+
+- The secret scan in generated projects and in this repo fails when the
+  TruffleHog action tag and the scanner `version:` differ, so a Dependabot
+  pull request that bumps only the tag goes red.
+
+### Changed
+
+- This repo only: no Dependabot version updates, since Dependabot cannot
+  see `template/.github/workflows/`. Pins are refreshed by hand at release.
+  Generated projects keep their own Dependabot. Record 0008 now links
+  de-python-template v0.2.5 records, including 0010 for this decision.
+
 ## [0.1.3] - 2026-11-30
 
 ### Fixed
@@ -76,7 +91,8 @@ Generated projects receive these changes with `uvx copier update`.
 - Decision records 0001 to 0009; shared standards link to
   de-python-template's records (0008).
 
-[Unreleased]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.0...v0.1.1

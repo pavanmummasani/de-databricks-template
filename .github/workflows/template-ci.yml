@@ -16,7 +16,7 @@ concurrency:
 
 env:
   FORCE_COLOR: 3
-  # Not covered by Dependabot; bump by hand.
+  # This repo has no Dependabot (record 0008); bump by hand at release.
   COPIER_VERSION: "9.19.1"
   PRE_COMMIT_VERSION: "4.7.0"
 

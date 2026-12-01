@@ -43,7 +43,6 @@ de-databricks-template/
 │   ├── workflows/
 │   │   ├── secrets.yml               # TruffleHog secret scan of every push and pull request
 │   │   └── template-ci.yml           # Self-test: generate a sample, run all checks with local Spark
-│   ├── dependabot.yml                # Action and hook updates for this repo and the template
 │   └── zizmor.yml                    # Workflow security audit settings
 ├── docs/
 │   └── decisions/                    # Decision records for the template design
@@ -151,7 +150,7 @@ The template repository itself needs no secrets.
 | Pull request or push to `main`          | `ci.yml` (project)               | `uv sync --locked` with local Spark, `uv run poe check`; gated `bundle validate` |
 | Pull request or push to `main`          | `secrets.yml` (project and template) | TruffleHog scan of every commit; push scans are never cancelled |
 | Pull request or push to `main` (template) | `template-ci.yml`              | Lints this repo's docs and workflows; generates a sample and runs all checks |
-| Weekly                                  | Dependabot                       | Grouped update PRs for Actions, hooks and uv (7-day cooldown) |
+| Weekly (project)                        | Dependabot                       | Grouped update PRs for Actions, hooks and uv (7-day cooldown) |
 
 ## Standards
 
@@ -167,7 +166,7 @@ The template repository itself needs no secrets.
 | Docs and prose     | Markdown structure, no buzzwords or filler        | pymarkdown and Vale in pre-commit and CI               |
 | Secrets            | CLI OAuth profiles and `.env`, never in code      | detect-secrets (commit), TruffleHog (CI), GitHub push protection |
 | Workflow security  | Least-privilege permissions, zizmor audit         | pre-commit and CI                                      |
-| Dependency updates | Dependabot, weekly, 7-day cooldown                | GitHub                                                 |
+| Dependency updates | Projects: Dependabot, weekly, 7-day cooldown; template: by hand at release | GitHub; record 0008 |
 | Template integrity | Generate a sample, run all checks                 | [`template-ci.yml`](.github/workflows/template-ci.yml) |
 | Decisions          | Nygard decision records                           | [`docs/decisions/`](docs/decisions)                    |
 
@@ -203,14 +202,16 @@ The template repository itself needs no secrets.
 
 - A found key is live, or its live check errored: revoke the key at the
   provider, then remove it from history.
-- When Dependabot bumps the TruffleHog action, set the `version:` line in
-  `secrets.yml` to the same number in that pull request.
+- "TruffleHog action is vX but version: is Y": the action tag was bumped
+  alone (in a generated project, usually by Dependabot). Set the `version:`
+  line in `secrets.yml` to the same number in that pull request.
 
-### Template workflows still use old action versions
+### Template workflows use old action versions
 
-- Dependabot reads only this repo's root `.github/workflows`. In each
-  Dependabot Actions pull request, copy the same version bumps into
-  `template/.github/workflows/` (and both `secrets.yml` `version:` lines).
+- This repo has no Dependabot version updates (record 0008). Refresh pins
+  by hand at release, in both `.github/workflows/` and
+  `template/.github/workflows/`, including both `secrets.yml` `version:`
+  lines. Generated projects catch up through their own Dependabot.
 
 ## Developing the Template
 
@@ -248,6 +249,9 @@ repository root.
 - Every change adds a line under `[Unreleased]` in `CHANGELOG.md`.
 - Releases are tagged with semantic versions so generated projects can
   update with `copier update`.
+- This repo has no Dependabot version updates (record 0008). Refresh action
+  and hook pins by hand when a release needs it, in both `.github/` and
+  `template/`.
 
 ## License
 

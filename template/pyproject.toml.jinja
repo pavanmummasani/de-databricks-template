@@ -78,6 +78,10 @@ filterwarnings = [
   "error",
   # Raised inside Databricks Connect's bundled pyspark on import; not our code.
   "ignore:distutils Version classes are deprecated:DeprecationWarning",
+  # Local PySpark's py4j client leaves loopback sockets for the garbage
+  # collector, which can run during any later test. Sockets to other hosts
+  # still fail.
+  'ignore:Exception ignored in. <socket.socket .*laddr=\(.127\.0\.0\.1.:pytest.PytestUnraisableExceptionWarning',
 ]
 log_level = "INFO"
 markers = [

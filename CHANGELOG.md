@@ -8,6 +8,19 @@ Generated projects receive these changes with `uvx copier update`.
 
 ## [Unreleased]
 
+### Fixed
+
+- Spark tests in CI no longer fail on an unclosed py4j socket left by local
+  PySpark (pytest turned it into an error). Only loopback (`127.0.0.1`)
+  socket warnings are ignored; leaks to other hosts still fail.
+
+### Changed
+
+- This repo's lint job no longer sets up a uv cache, which had no lock file
+  to key on and warned on every run.
+
+## [0.1.0] - 2026-11-30
+
 ### Added
 
 - Copier template based on the Databricks `default-python` bundle template
@@ -26,3 +39,6 @@ Generated projects receive these changes with `uvx copier update`.
   workspace.
 - Decision records 0001 to 0009; shared standards link to
   de-python-template's records (0008).
+
+[Unreleased]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/pavanmummasani/de-databricks-template/releases/tag/v0.1.0

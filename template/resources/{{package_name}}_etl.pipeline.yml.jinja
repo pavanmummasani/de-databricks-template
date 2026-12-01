@@ -1,0 +1,22 @@
+# The main Lakeflow (Spark Declarative) pipeline for {{ project_name }}.
+resources:
+  pipelines:
+    {{ package_name }}_etl:
+      # Pipeline names must be unique in a workspace.
+      name: {{ package_name }}_etl
+      # Referencing the schema resource makes the bundle create it first.
+      catalog: ${resources.schemas.{{ package_name }}_schema.catalog_name}
+      schema: ${resources.schemas.{{ package_name }}_schema.name}
+      serverless: true
+      root_path: "../src/{{ package_name }}_etl"
+
+      libraries:
+        - glob:
+            include: ../src/{{ package_name }}_etl/transformations/**
+
+      environment:
+        dependencies:
+          # Install this project (and its pyproject.toml dependencies) as an
+          # editable package, so transformations can import {{ package_name }}.
+          # An absolute path works around https://github.com/databricks/cli/issues/3674.
+          - --editable ${workspace.file_path}

@@ -1,0 +1,57 @@
+# Copier template for Databricks bundle projects (jobs and Lakeflow pipelines).
+# Usage: uvx copier copy gh:<owner>/de-databricks-template <destination>
+
+_min_copier_version: "9.4"
+_subdirectory: template
+_answers_file: .copier-answers.yml
+
+project_name:
+  type: str
+  help: Project and bundle name (lowercase, hyphens allowed, e.g. my-databricks-project)
+  default: my-databricks-project
+  validator: >-
+    {% if not (project_name | regex_search('^[a-z][a-z0-9-]*[a-z0-9]$')) %}
+    Use lowercase letters, digits and hyphens; start with a letter.
+    {% endif %}
+
+package_name:
+  type: str
+  help: Python import name, also used for job and pipeline names (lowercase, underscores allowed)
+  default: "{{ project_name | replace('-', '_') }}"
+  validator: >-
+    {% if not (package_name | regex_search('^[a-z][a-z0-9_]*$')) %}
+    Use lowercase letters, digits and underscores; start with a letter.
+    {% elif package_name in ['and', 'as', 'assert', 'async', 'await', 'break',
+      'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally',
+      'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal',
+      'not', 'or', 'pass', 'raise', 'return', 'try', 'while', 'with', 'yield'] %}
+    '{{ package_name }}' is a Python keyword.
+    {% elif package_name in ['databricks', 'pyspark', 'pydantic', 'pydantic_settings',
+      'pytest', 'test', 'tests'] %}
+    '{{ package_name }}' would shadow a dependency or the tests folder; pick another name.
+    {% endif %}
+
+github_owner:
+  type: str
+  help: GitHub user or organization that will host the repo (used in the CI badge)
+  validator: >-
+    {% if not (github_owner | regex_search('^[A-Za-z0-9][A-Za-z0-9-]{0,38}$')) %}
+    Use a valid GitHub user or organization name.
+    {% endif %}
+
+workspace_host:
+  type: str
+  help: Databricks workspace URL (e.g. https://dbc-1234abcd-5678.cloud.databricks.com)
+  validator: >-
+    {% if not (workspace_host | regex_search('^https://[A-Za-z0-9.-]+[A-Za-z0-9]$')) %}
+    Use the workspace URL: https:// and the host name, no path or trailing slash.
+    {% endif %}
+
+default_catalog:
+  type: str
+  help: Unity Catalog catalog for this project's tables (Free Edition uses 'workspace')
+  default: workspace
+  validator: >-
+    {% if not (default_catalog | regex_search('^[A-Za-z_][A-Za-z0-9_]*$')) %}
+    Use letters, digits and underscores; start with a letter or underscore.
+    {% endif %}

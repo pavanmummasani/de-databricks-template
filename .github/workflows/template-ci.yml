@@ -11,7 +11,8 @@ permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Cancel superseded pull request runs only; every main commit gets a result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   FORCE_COLOR: 3
@@ -39,6 +40,7 @@ jobs:
         with:
           path: ~/.cache/pre-commit
           key: pre-commit-root-${{ hashFiles('.pre-commit-config.yaml') }}
+          restore-keys: pre-commit-root-
 
       - name: Run root pre-commit hooks
         run: uvx "pre-commit@${PRE_COMMIT_VERSION}" run --all-files --show-diff-on-failure
@@ -72,6 +74,7 @@ jobs:
         with:
           path: ~/.cache/pre-commit
           key: pre-commit-sample-${{ hashFiles('template/.pre-commit-config.yaml') }}
+          restore-keys: pre-commit-sample-
 
       - name: Generate sample project
         run: >-

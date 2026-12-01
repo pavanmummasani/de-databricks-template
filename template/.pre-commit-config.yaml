@@ -17,7 +17,7 @@ repos:
       - id: trailing-whitespace
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: "v0.17.4"
+    rev: "v0.17.6"
     hooks:
       - id: ruff-check
         args: ["--fix"]
@@ -44,7 +44,7 @@ repos:
 
   # Markdown structure: headings, lists, code fences. Settings in pyproject.toml.
   - repo: https://github.com/jackdewinter/pymarkdown
-    rev: "v0.9.41"
+    rev: "v0.9.42"
     hooks:
       - id: pymarkdown
 
@@ -87,6 +87,6 @@ repos:
           - https://raw.githubusercontent.com/databricks/cli/v1.28.0/bundle/schema/jsonschema.json
 
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: "v1.32.0"
+    rev: "v1.33.1"
     hooks:
       - id: zizmor

@@ -77,6 +77,8 @@ def spark() -> Iterator[SparkSession]:
     """One Spark session for the whole test run."""
     session = _connect_session()
     if session is not None:
+        # Not stopped: serverless sessions end on their own, and stop() on an
+        # expired session raises and would fail an otherwise green run.
         yield session
         return
 

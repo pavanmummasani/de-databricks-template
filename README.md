@@ -206,6 +206,12 @@ The template repository itself needs no secrets.
 - When Dependabot bumps the TruffleHog action, set the `version:` line in
   `secrets.yml` to the same number in that pull request.
 
+### Template workflows still use old action versions
+
+- Dependabot reads only this repo's root `.github/workflows`. In each
+  Dependabot Actions pull request, copy the same version bumps into
+  `template/.github/workflows/` (and both `secrets.yml` `version:` lines).
+
 ## Developing the Template
 
 To test a change, generate a sample outside the repository and run every

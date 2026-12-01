@@ -8,6 +8,19 @@ Generated projects receive these changes with `uvx copier update`.
 
 ## [Unreleased]
 
+### Fixed
+
+- CI in generated projects and in this repo no longer cancels a running
+  `main` build when a newer commit lands; only superseded pull request runs
+  are cancelled, so every `main` commit gets a result.
+
+### Changed
+
+- Pre-commit caches in CI fall back to the last saved cache (`restore-keys`),
+  so a single hook bump does not rebuild every hook environment.
+
+## [0.1.2] - 2026-11-30
+
 ### Changed
 
 - Generated CI uses `actions/setup-java` v6.3.0, `astral-sh/setup-uv`
@@ -61,6 +74,7 @@ Generated projects receive these changes with `uvx copier update`.
 - Decision records 0001 to 0009; shared standards link to
   de-python-template's records (0008).
 
-[Unreleased]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/pavanmummasani/de-databricks-template/releases/tag/v0.1.0

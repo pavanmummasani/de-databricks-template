@@ -30,7 +30,10 @@ jobs:
         with:
           persist-credentials: false
 
+      # Only runs `uvx pre-commit`; this repo has no lock file to key a uv cache on.
       - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: false
 
       - uses: actions/cache@v6
         with:

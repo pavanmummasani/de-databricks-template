@@ -8,6 +8,8 @@ Generated projects receive these changes with `uvx copier update`.
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-11-30
+
 ### Fixed
 
 - CI in generated projects and in this repo no longer cancels a running
@@ -74,7 +76,8 @@ Generated projects receive these changes with `uvx copier update`.
 - Decision records 0001 to 0009; shared standards link to
   de-python-template's records (0008).
 
-[Unreleased]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/pavanmummasani/de-databricks-template/releases/tag/v0.1.0

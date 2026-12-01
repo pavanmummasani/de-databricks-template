@@ -8,6 +8,27 @@ Generated projects receive these changes with `uvx copier update`.
 
 ## [Unreleased]
 
+### Changed
+
+- Generated CI uses `actions/setup-java` v6.3.0, `astral-sh/setup-uv`
+  v10.4.0, `databricks/setup-cli` v1.28.0 and TruffleHog v3.100.1.
+- Pre-commit hooks in generated projects: ruff v0.17.6, pymarkdown v0.9.42,
+  zizmor v1.33.1.
+- Dependabot no longer lists `/template` for GitHub Actions: it only reads
+  the root `.github/workflows`, so template workflow pins are bumped by hand.
+
+### Security
+
+- Generated CI passes `DATABRICKS_TOKEN` only to the `bundle validate` step,
+  not to the whole job, so third-party actions never see it.
+
+### Fixed
+
+- The TruffleHog scanner `version:` now matches the action tag (3.100.1) in
+  both `secrets.yml` files; the Dependabot bump had moved only the tag.
+
+## [0.1.1] - 2026-11-30
+
 ### Fixed
 
 - Spark tests in CI no longer fail on an unclosed py4j socket left by local
@@ -40,5 +61,6 @@ Generated projects receive these changes with `uvx copier update`.
 - Decision records 0001 to 0009; shared standards link to
   de-python-template's records (0008).
 
-[Unreleased]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/pavanmummasani/de-databricks-template/releases/tag/v0.1.0

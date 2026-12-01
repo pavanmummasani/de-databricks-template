@@ -35,13 +35,13 @@ jobs:
           persist-credentials: false
 
       # Local PySpark runs on the JVM.
-      - uses: actions/setup-java@v6.2.0
+      - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: "17"
 
       # uv reads .python-version and installs that Python.
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
 
       - uses: actions/cache@v6
         with:
@@ -61,20 +61,21 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    env:
-      # Workspace host comes from databricks.yml. Without the secret this job
-      # passes with a notice; the offline schema check still runs in `checks`.
-      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - uses: databricks/setup-cli@v1.26.0
+      - uses: databricks/setup-cli@v1.28.0
         with:
           version: ${{ env.DATABRICKS_CLI_VERSION }}
 
+      # Workspace host comes from databricks.yml. Without the secret this job
+      # passes with a notice; the offline schema check still runs in `checks`.
       - name: Validate dev and prod targets
+        env:
+          # Only this step sees the token, not third-party actions above.
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
         run: |
           if [ -z "${DATABRICKS_TOKEN}" ]; then
             echo "::notice::DATABRICKS_TOKEN secret not set; skipping bundle validate."

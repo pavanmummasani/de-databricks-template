@@ -22,8 +22,8 @@ bundle template, ported to Copier, with the Python standards of
 - **Spark where it fits**: Databricks Connect on laptops (no Java), local
   PySpark in CI (no workspace)
 - **Bundle checks without a workspace**: every commit checks bundle files
-  against the Databricks JSON schema; CI runs `bundle validate` when a
-  token secret is set
+  against the Databricks JSON schema; CI runs `bundle validate` when the
+  workspace secrets are set
 - **Reproducible environments**: uv with a committed `uv.lock`; CI installs
   with `uv sync --locked`
 - **Secrets kept out of git**: OAuth login through the Databricks CLI,
@@ -90,7 +90,7 @@ endings.
    cd my-project
    ```
 
-   Answer the five questions (see [Template Questions](#template-questions)).
+   Answer the four questions (see [Template Questions](#template-questions)).
 
 2. Follow **Setup** and **Deploy** in the generated project's `README.md`
    (uv environment, Databricks login, checks, deploy to your dev copy).
@@ -128,17 +128,17 @@ One-time setup after creating the repository on GitHub:
 | `project_name`    | `my-databricks-project`         | Lowercase letters, digits and hyphens; also the bundle name |
 | `package_name`    | `project_name` with `_` for `-` | Valid Python identifier, not a keyword; also names the job and pipeline |
 | `github_owner`    | none (required)                 | Valid GitHub user or organization name; used in the CI badge |
-| `workspace_host`  | none (required)                 | `https://` plus host name, no path         |
 | `default_catalog` | `workspace` (Free Edition)      | Letters, digits and underscores            |
 
 Python is fixed at 3.12 (record 0004). Answers are saved in the project's
-`.copier-answers.yml` and reused by `copier update`.
+`.copier-answers.yml` and reused by `copier update`. The workspace URL is
+not a question, so it never lands in a committed file (record 0010).
 
 ### GitHub Secrets
 
 | Secret             | Needed for                         | Without it                         |
 | ------------------ | ---------------------------------- | ---------------------------------- |
-| `DATABRICKS_TOKEN` | `bundle validate` job in project CI | Job passes with a notice; the offline schema check still runs |
+| `DATABRICKS_HOST`, `DATABRICKS_TOKEN` | `bundle validate` job in project CI | Job passes with a notice; the offline schema check still runs |
 
 The template repository itself needs no secrets.
 
@@ -183,6 +183,7 @@ The template repository itself needs no secrets.
 | 0007 | [uv_build as the build backend](docs/decisions/0007-uv-build-backend.md)                                   |
 | 0008 | [Inherit standards from de-python-template](docs/decisions/0008-inherit-de-python-template-standards.md)   |
 | 0009 | [The bundle creates the project schema](docs/decisions/0009-bundle-managed-schema.md)                      |
+| 0010 | [No workspace URL in generated projects](docs/decisions/0010-no-workspace-url-in-projects.md)             |
 
 ## Troubleshooting
 
@@ -219,8 +220,8 @@ To test a change, generate a sample outside the repository and run every
 check, the same way `template-ci.yml` does (Linux, macOS or Git Bash):
 
 ```bash
-uvx copier copy --defaults --vcs-ref HEAD -d github_owner=example-org \
-  -d workspace_host=https://example.cloud.databricks.com . /tmp/sample
+uvx copier copy --defaults --vcs-ref HEAD \
+  -d github_owner=example-org . /tmp/sample
 cd /tmp/sample && git init -q && uv lock && uv sync --locked && git add -A
 uv run poe check
 ```

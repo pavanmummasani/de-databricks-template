@@ -8,10 +8,10 @@ no update path for projects already generated. The other templates in this
 portfolio use Copier, which supports `copier update`.
 
 **Decision:** Re-express the needed `default-python` files as Copier
-(Jinja) files. Workspace values become questions (`workspace_host`,
-`default_catalog`); the user name is resolved at deploy time with
-`${workspace.current_user.*}`. Workflow files stay non-`.jinja` so GitHub
-`${{ }}` expressions stay literal.
+(Jinja) files. The catalog becomes a question (`default_catalog`); the
+workspace URL was one until 0.1.5 (see record 0010). The user name is
+resolved at deploy time with `${workspace.current_user.*}`. Workflow files
+stay non-`.jinja` so GitHub `${{ }}` expressions stay literal.
 
 **Consequence:** Generation works offline and in CI. `bundle.uuid` is not
 set (optional). The prod target's hard-coded `permissions` block is dropped;

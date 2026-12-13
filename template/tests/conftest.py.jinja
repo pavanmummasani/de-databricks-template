@@ -9,6 +9,7 @@ The ``spark`` fixture picks its backend from the installed dependency group:
 """
 
 import logging
+import os
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -24,9 +25,13 @@ def isolated_settings(
 ) -> Iterator[None]:
     """Run a test in an empty folder with no settings env vars or cache."""
     monkeypatch.chdir(tmp_path)
+    # Settings matches env names in any case (app_env, APP_ENV, App_Env).
+    # Linux keeps each spelling as a separate variable, so remove them all.
     prefix = Settings.model_config.get("env_prefix", "")
-    for field in Settings.model_fields:
-        monkeypatch.delenv(f"{prefix}{field}".upper(), raising=False)
+    names = {f"{prefix}{field}".lower() for field in Settings.model_fields}
+    for key in list(os.environ):
+        if key.lower() in names:
+            monkeypatch.delenv(key)
     get_settings.cache_clear()
     yield
     get_settings.cache_clear()
@@ -65,10 +70,10 @@ def _connect_session() -> SparkSession | None:
     except ValueError:
         pytest.skip("No Databricks login in the DEFAULT profile (see README Setup)")
 
-    builder = DatabricksSession.builder.sdkConfig(config)
     if not (config.cluster_id or config.serverless_compute_id):
-        builder = builder.serverless()
-    session: SparkSession = builder.getOrCreate()
+        # Set here: the builder rejects .serverless() together with sdkConfig().
+        config.serverless_compute_id = "auto"
+    session: SparkSession = DatabricksSession.builder.sdkConfig(config).getOrCreate()
     return session
 
 

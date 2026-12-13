@@ -21,6 +21,8 @@ variables:
     # (dev_<user>_{{ package_name }}).
     default: {{ package_name }}
 
+# No workspace host here: the CLI takes it from your login (the DEFAULT profile
+# in ~/.databrickscfg) or from DATABRICKS_HOST in CI.
 targets:
   dev:
     # The default target uses 'mode: development' to create a development copy.
@@ -29,15 +31,12 @@ targets:
     # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
     mode: development
     default: true
-    workspace:
-      host: {{ workspace_host }}
     variables:
       catalog: {{ default_catalog }}
 
   prod:
     mode: production
     workspace:
-      host: {{ workspace_host }}
       # One copy only, under the deploying identity (a service principal in CI).
       root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
     variables:

@@ -11,7 +11,8 @@ that up.
 **Decision:** Every commit and CI run checks `databricks.yml` and
 `resources/*.yml` against the bundle JSON schema of the pinned CLI version
 (check-jsonschema). A separate CI job runs `bundle validate` for both
-targets when the `DATABRICKS_TOKEN` secret exists and passes with a notice
+targets when the `DATABRICKS_HOST` and `DATABRICKS_TOKEN` secrets exist
+(host since 0.1.5, record 0010) and passes with a notice
 otherwise. Laptops log in with `databricks auth login` (OAuth); no token
 goes in `.env`.
 

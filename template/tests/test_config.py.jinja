@@ -24,6 +24,11 @@ def test_dotenv_file_is_read(tmp_path: Path) -> None:
     assert get_settings().log_level == "DEBUG"
 
 
+def test_app_env_is_case_insensitive(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("APP_ENV", "PROD")
+    assert get_settings().app_env == "prod"
+
+
 def test_log_level_is_case_insensitive(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LOG_LEVEL", "debug")
     assert get_settings().log_level == "DEBUG"

@@ -42,7 +42,7 @@ jobs:
           java-version: "17"
 
       # uv reads .python-version and installs that Python.
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
 
       - uses: actions/cache@v6
         with:
@@ -73,15 +73,16 @@ jobs:
         with:
           version: ${{ env.DATABRICKS_CLI_VERSION }}
 
-      # Workspace host comes from databricks.yml. Without the secret this job
+      # databricks.yml has no workspace host. Without both secrets this job
       # passes with a notice; the offline schema check still runs in `checks`.
       - name: Validate dev and prod targets
         env:
-          # Only this step sees the token, not third-party actions above.
+          # Only this step sees the secrets, not third-party actions above.
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
           DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
         run: |
-          if [ -z "${DATABRICKS_TOKEN}" ]; then
-            echo "::notice::DATABRICKS_TOKEN secret not set; skipping bundle validate."
+          if [ -z "${DATABRICKS_HOST}" ] || [ -z "${DATABRICKS_TOKEN}" ]; then
+            echo "::notice::DATABRICKS_HOST or DATABRICKS_TOKEN secret not set; skipping bundle validate."
             exit 0
           fi
           databricks bundle validate --target dev

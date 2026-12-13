@@ -39,14 +39,6 @@ github_owner:
     Use a valid GitHub user or organization name.
     {% endif %}
 
-workspace_host:
-  type: str
-  help: Databricks workspace URL (e.g. https://dbc-1234abcd-5678.cloud.databricks.com)
-  validator: >-
-    {% if not (workspace_host | regex_search('^https://[A-Za-z0-9.-]+[A-Za-z0-9]$')) %}
-    Use the workspace URL: https:// and the host name, no path or trailing slash.
-    {% endif %}
-
 default_catalog:
   type: str
   help: Unity Catalog catalog for this project's tables (Free Edition uses 'workspace')

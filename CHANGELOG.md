@@ -8,6 +8,36 @@ Generated projects receive these changes with `uvx copier update`.
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-12
+
+### Security
+
+- Generated projects no longer contain the workspace URL. The
+  `workspace_host` question is gone and `databricks.yml` sets no host; the
+  CLI uses your login profile, or `DATABRICKS_HOST` in CI (record 0010).
+- Generated pytest no longer runs with `--showlocals`. A failing test could
+  print local variables, such as API tokens, into public CI logs. Pass `-l`
+  locally when you need locals.
+
+### Fixed
+
+- Spark tests run through Databricks Connect on a laptop with a login. The
+  `spark` fixture failed with "sdkConfig must not be set when connection
+  parameters are explicitly configured".
+- `APP_ENV` is case-insensitive, like `LOG_LEVEL`: `APP_ENV=PROD` loads as
+  `prod` instead of raising `ConfigError`.
+- The settings test fixture removes env variables in any case. On Linux a
+  lowercase `app_env` in the shell leaked into `test_defaults`.
+
+### Changed
+
+- The `bundle validate` job in CI needs two secrets, `DATABRICKS_HOST` and
+  `DATABRICKS_TOKEN`. Projects that set only the token must add the host;
+  until then the job passes with a notice.
+- This repo and generated projects: `astral-sh/setup-uv` v10.4.2 and
+  check-jsonschema 0.40.0.
+- Record 0008 links de-python-template v0.2.6 records, including 0011.
+
 ## [0.1.4] - 2026-12-01
 
 ### Added
@@ -91,7 +121,8 @@ Generated projects receive these changes with `uvx copier update`.
 - Decision records 0001 to 0009; shared standards link to
   de-python-template's records (0008).
 
-[Unreleased]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.4...HEAD
+[Unreleased]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.5...HEAD
+[0.1.5]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/pavanmummasani/de-databricks-template/compare/v0.1.1...v0.1.2

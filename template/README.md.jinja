@@ -19,7 +19,7 @@ uv lock                       # first time only, then commit uv.lock
 uv sync                       # create .venv with dev tools and Databricks Connect
 uv run pre-commit install     # run fast checks on every commit
 cp .env.example .env          # then fill in values
-databricks auth login --host {{ workspace_host }} --profile DEFAULT
+databricks auth login --host <workspace URL> --profile DEFAULT
 git add -A                    # hooks only check files git tracks
 uv run poe check
 ```
@@ -28,6 +28,10 @@ uv run poe check
 `~/.databrickscfg`. The CLI, Databricks Connect and the tests all use the
 `DEFAULT` profile; no token goes in `.env`. To use another profile name,
 set `DATABRICKS_CONFIG_PROFILE` in your shell.
+
+The workspace URL is not stored in this repo. `databricks bundle` commands
+use the workspace you are logged in to. Run `databricks auth describe` to
+see which one before you deploy.
 
 ## Where Spark runs
 
@@ -65,8 +69,8 @@ Under **Settings**:
 2. **Branches:** protect `main`. Require a pull request and the
    `Lint, types, tests, repo-review`, `Bundle validate (needs DATABRICKS_TOKEN)`
    and `Secret scan (TruffleHog)` checks, and block force-pushes.
-3. **Secrets (optional):** add `DATABRICKS_TOKEN` so CI runs
-   `databricks bundle validate` against the workspace. Without it, that
+3. **Secrets (optional):** add `DATABRICKS_HOST` and `DATABRICKS_TOKEN` so CI runs
+   `databricks bundle validate` against the workspace. Without both, that
    job passes with a notice and only the offline schema check runs.
 
 ## Everyday commands

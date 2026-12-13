@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
 
       # Only runs `uvx pre-commit`; this repo has no lock file to key a uv cache on.
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: false
 
@@ -66,7 +66,7 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           cache-dependency-glob: template/pyproject.toml.jinja
 
@@ -80,7 +80,6 @@ jobs:
         run: >-
           uvx "copier@${COPIER_VERSION}" copy --defaults --vcs-ref HEAD
           --data github_owner=example-org
-          --data workspace_host=https://example.cloud.databricks.com
           . "$RUNNER_TEMP/sample"
 
       - name: Lock and install (local Spark, no Databricks Connect)
